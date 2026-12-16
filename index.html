@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kagaz &amp; Desk — Mini E-Commerce App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">KD</span>
+        <div>
+          <h1 class="brand-title">Kagaz &amp; Desk</h1>
+          <p class="brand-subtitle">Curated stationery &amp; workspace goods</p>
+        </div>
+      </div>
+
+      <a href="#cart-section" class="cart-pill" aria-label="Jump to shopping cart">
+        <span>Cart</span>
+        <span id="header-cart-count" class="badge">0</span>
+        <span id="header-cart-total" class="cart-pill-total">₹0.00</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="catalog-section" aria-labelledby="catalog-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="catalog-heading">Product Catalogue</h2>
+          <p class="section-note">Free delivery on orders of ₹500 or more (otherwise ₹40).</p>
+        </div>
+        <div class="catalog-controls">
+          <label class="sr-only" for="search-input">Search products</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search items..."
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <div id="category-filters" class="category-filters" role="group" aria-label="Filter by category"></div>
+
+      <!-- Product cards are rendered dynamically from products[] in app.js -->
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+    </section>
+
+    <aside id="cart-section" class="cart-section" aria-labelledby="cart-heading">
+      <div class="cart-card">
+        <div class="cart-header">
+          <h2 id="cart-heading">Your Cart</h2>
+          <button id="clear-cart-btn" type="button" class="btn-link" hidden>Clear all</button>
+        </div>
+
+        <div id="delivery-banner" class="delivery-banner" hidden></div>
+
+        <div id="empty-cart-message" class="empty-cart">
+          <p class="empty-cart-title">Your cart is empty</p>
+          <p class="empty-cart-copy">Add items from the catalogue to inspect quantities, delivery rules, and checkout preview.</p>
+        </div>
+
+        <div id="cart-table-wrapper" class="cart-table-wrapper" hidden>
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Qty</th>
+                <th scope="col" class="num">Total</th>
+                <th scope="col"><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="cart-items-body"></tbody>
+          </table>
+        </div>
+
+        <dl class="totals-list">
+          <div class="totals-row">
+            <dt>Items (<span id="item-count">0</span>)</dt>
+            <dd id="subtotal" class="num">₹0.00</dd>
+          </div>
+          <div class="totals-row">
+            <dt>Delivery fee</dt>
+            <dd id="delivery" class="num">₹0.00</dd>
+          </div>
+          <div class="totals-row totals-grand">
+            <dt>Grand total</dt>
+            <dd id="total" class="num">₹0.00</dd>
+          </div>
+        </dl>
+
+        <button id="checkout-btn" type="button" class="btn btn-primary btn-block" disabled>
+          Preview Checkout
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <div>
+          <span class="demo-badge">Demonstration Only • No Payment Taken</span>
+          <h2 id="dialog-title">Order Checkout Preview</h2>
+        </div>
+        <button id="close-dialog-btn" type="button" class="icon-btn" aria-label="Close checkout preview">
+          ✕
+        </button>
+      </div>
+
+      <div id="dialog-body" class="dialog-body">
+        <p class="dialog-disclaimer">
+          This modal summarizes your order for preview purposes only. No card details are requested and no real transaction occurs.
+        </p>
+
+        <div class="dialog-table-scroll">
+          <table class="dialog-table">
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col" class="num">Qty</th>
+                <th scope="col" class="num">Unit</th>
+                <th scope="col" class="num">Line Total</th>
+              </tr>
+            </thead>
+            <tbody id="checkout-items-body"></tbody>
+          </table>
+        </div>
+
+        <dl class="totals-list dialog-totals">
+          <div class="totals-row">
+            <dt>Subtotal</dt>
+            <dd id="checkout-subtotal" class="num">₹0.00</dd>
+          </div>
+          <div class="totals-row">
+            <dt>Delivery fee</dt>
+            <dd id="checkout-delivery" class="num">₹0.00</dd>
+          </div>
+          <div class="totals-row totals-grand">
+            <dt>Grand total</dt>
+            <dd id="checkout-total" class="num">₹0.00</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div id="dialog-confirmed" class="dialog-confirmed" hidden>
+        <p class="confirmed-title">Demo order preview completed</p>
+        <p id="confirmed-summary" class="confirmed-copy"></p>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="cancel-checkout-btn" type="button" class="btn btn-secondary">Back to Cart</button>
+        <button id="confirm-demo-btn" type="button" class="btn btn-primary">Confirm Demo Order</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Kagaz &amp; Desk — Practice E-Commerce Storefront (Demo mode, persisted via localStorage).</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
